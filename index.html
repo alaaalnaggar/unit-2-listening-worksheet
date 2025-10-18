@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive English Quiz - Mr. Alaa El-Naggar</title>
+    <style>
+        /* General Styles and Background */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffe6f2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header and Title */
+        .header {
+            width: 100%;
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header h2 {
+            font-size: 1.2em;
+            margin: 5px 0 0;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* Container for Quiz Content */
+        .quiz-container {
+            width: 90%;
+            max-width: 1200px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 50px;
+        }
+
+        /* Student Name Input */
+        #name-section {
+            padding: 15px;
+            background-color: #e3f2fd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        #name-input {
+            width: calc(100% - 22px);
+            padding: 10px;
+            border: 2px solid #90caf9;
+            border-radius: 8px;
+            font-size: 1.1em;
+            transition: border-color 0.3s;
+        }
+
+        #name-input:focus {
+            border-color: #2196f3;
+            outline: none;
+        }
+
+        /* Timer and Instructions */
+        #timer-box {
+            font-size: 1.4em;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background-color: #fff3e0;
+            color: #ff9800;
+            border: 1px solid #ffcc80;
+        }
+
+        /* Question Card Styles */
+        .question-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #4caf50;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .question-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-card h3 {
+            margin-top: 0;
+            color: #3f51b5;
+            border-bottom: 1px dashed #e0e0e0;
+            padding-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Option and Input Styles */
+        .options-group label {
+            display: block;
+            padding: 8px 0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-radius: 5px;
+        }
+
+        .options-group label:hover {
+            background-color: #f5f5f5;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #2196f3;
+        }
+
+        .input-text, .textarea-input, .match-select {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        .textarea-input {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Match Section Specific Styles */
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .match-word {
+            flex: 1;
+            font-weight: bold;
+            color: #e91e63;
+        }
+
+        .match-select {
+            flex: 2;
+        }
+
+        /* Finish Button */
+        #finish-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #ff5722, #ff9800);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+            transition: opacity 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        #finish-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 87, 34, 0.6);
+        }
+
+        #finish-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Results Section */
+        #results-container {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: #e8f5e9;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+            text-align: center;
+        }
+
+        #score-display {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4caf50;
+            margin-bottom: 10px;
+        }
+
+        #feedback-message {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #388e3c;
+        }
+
+        /* WhatsApp Button */
+        #whatsapp-btn {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            color: white;
+            background-color: #25d366;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            margin-top: 15px;
+            display: none; /* Initially hidden */
+        }
+
+        #whatsapp-btn:hover {
+            background-color: #128c7e;
+            transform: translateY(-1px);
+        }
+
+        /* Grading Feedback Styles */
+        .correct-answer-highlight {
+            background-color: #c8e6c9 !important; /* Light Green */
+            color: #388e3c;
+            border-left-color: #4caf50 !important;
+        }
+
+        .wrong-answer-highlight {
+            background-color: #ffcdd2 !important; /* Light Red */
+            color: #d32f2f;
+            border-left-color: #f44336 !important;
+        }
+
+        .correct-text {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .wrong-text {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .correct-answer-card {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f1f8e9;
+            text-align: left;
+            border: 1px solid #dcedc8;
+        }
+
+        .correct-answer-card h4 {
+            color: #33691e;
+            margin-top: 0;
+            border-bottom: 2px solid #aed581;
+            padding-bottom: 5px;
+        }
+
+        .correct-answer-card p {
+            margin: 5px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .header h2 {
+                font-size: 1em;
+            }
+
+            .quiz-container {
+                width: 95%;
+                padding: 15px;
+            }
+            
+            .match-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .match-word {
+                margin-bottom: 5px;
+            }
+
+            .match-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Mr. Alaa El-Naggar مستر علاء النجار 👉</h1>
+    <h2>Interactive English Quiz</h2>
+</div>
+
+<div class="quiz-container">
+    
+    <div id="timer-box">Time Remaining: 60:00</div>
+
+    <div id="name-section">
+        <label for="name-input">Enter Your Name (Required to Start):</label>
+        <input type="text" id="name-input" placeholder="Your Full Name" oninput="checkName()">
+    </div>
+
+    <form id="quiz-form">
+        <h2 style="color: #673ab7; border-bottom: 2px solid #673ab7;">Section 1: Multiple Choice Questions (1-30)</h2>
+        <p style="margin-bottom: 20px;">Instructions: Choose the best word or phrase to complete the sentence or answer the question.</p>
+
+        <div class="question-card" id="q1">
+            <h3>1. A large, extinct animal that lived in ancient times, similar to an elephant, is called a:</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q1" value="A"> A. species</label>
+                <label><input type="radio" name="q1" value="B"> B. ancestor</label>
+                <label><input type="radio" name="q1" value="C"> C. machine</label>
+                <label><input type="radio" name="q1" value="D"> D. mammoth</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q2">
+            <h3>2. If you make a decision based on facts and opinions, you are engaging in _______ thinking skills.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q2" value="A"> A. swimming</label>
+                <label><input type="radio" name="q2" value="B"> B. listening</label>
+                <label><input type="radio" name="q2" value="C"> C. critical</label>
+                <label><input type="radio" name="q2" value="D"> D. farming</label>
+            </div>
+        </div>
+        
+        <div class="question-card" id="q3">
+            <h3>3. The main goal of environmentalists is to _______ natural resources and wildlife.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q3" value="A"> A. destroy</label>
+                <label><input type="radio" name="q3" value="B"> B. gather</label>
+                <label><input type="radio" name="q3" value="C"> C. protect</label>
+                <label><input type="radio" name="q3" value="D"> D. hunt</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q4">
+            <h3>4. Ming mentioned that she enjoys _______ in the mountains, preferring cold activities.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q4" value="A"> A. sunbathing</label>
+                <label><input type="radio" name="q4" value="B"> B. swimming</label>
+                <label><input type="radio" name="q4" value="C"> C. snowboarding</label>
+                <label><input type="radio" name="q4" value="D"> D. snorkeling</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q5">
+            <h3>5. The sound of the _______ means it is raining very heavily outside.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q5" value="A"> A. snowing</label>
+                <label><input type="radio" name="q5" value="B"> B. pouring</label>
+                <label><input type="radio" name="q5" value="C"> C. shining</label>
+                <label><input type="radio" name="q5" value="D"> D. freezing</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q6">
+            <h3>6. Something that existed or occurred a very long time ago is described as:</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q6" value="A"> A. brave</label>
+                <label><input type="radio" name="q6" value="B"> B. extinct</label>
+                <label><input type="radio" name="q6" value="C"> C. ancient</label>
+                <label><input type="radio" name="q6" value="D"> D. warm</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q7">
+            <h3>7. In the conversation, Peter mentioned that he doesn't like winter and prefers to go on vacation where the weather is:</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q7" value="A"> A. cold and wet</label>
+                <label><input type="radio" name="q7" value="B"> B. cloudy and snowy</label>
+                <label><input type="radio" name="q7" value="C"> C. sunny and dry</label>
+                <label><input type="radio" name="q7" value="D"> D. raining</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q8">
+            <h3>8. The opposite of destroy is most closely:</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q8" value="A"> A. pollute</label>
+                <label><input type="radio" name="q8" value="B"> B. die out</label>
+                <label><input type="radio" name="q8" value="C"> C. protect</label>
+                <label><input type="radio" name="q8" value="D"> D. succeed</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q9">
+            <h3>9. When discussing the impact of humans on the world, one common issue is _______ which makes the air and water dirty.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q9" value="A"> A. farming</label>
+                <label><input type="radio" name="q9" value="B"> B. succeeding</label>
+                <label><input type="radio" name="q9" value="C"> C. pollute</label>
+                <label><input type="radio" name="q9" value="D"> D. gathering</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q10">
+            <h3>10. The chapter focuses on discussing _______ plans, which involve activities like swimming or skiing.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q10" value="A"> A. farming</label>
+                <label><input type="radio" name="q10" value="B"> B. listening</label>
+                <label><input type="radio" name="q10" value="C"> C. ability</label>
+                <label><input type="radio" name="q10" value="D"> D. vacation</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q11">
+            <h3>11. If an animal or plant is _______, it means that it is no longer alive anywhere on Earth.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q11" value="A"> A. ancient</label>
+                <label><input type="radio" name="q11" value="B"> B. extinct</label>
+                <label><input type="radio" name="q11" value="C"> C. brave</label>
+                <label><input type="radio" name="q11" value="D"> D. warm</label>
+            </div>
+        </div>
+        
+        <div class="question-card" id="q12">
+            <h3>12. We must _______ our shopping bags and bottles to reduce environmental waste.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q12" value="A"> A. hunt</label>
+                <label><input type="radio" name="q12" value="B"> B. destroy</label>
+                <label><input type="radio" name="q12" value="C"> C. gather</label>
+                <label><input type="radio" name="q12" value="D"> D. recycle</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q13">
+            <h3>13. Which activity is specifically mentioned as being an outdoor activity commonly enjoyed in warm weather?</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q13" value="A"> A. snowboarding</label>
+                <label><input type="radio" name="q13" value="B"> B. snorkeling</label>
+                <label><input type="radio" name="q13" value="C"> C. using a heater</label>
+                <label><input type="radio" name="q13" value="D"> D. skiing</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q14">
+            <h3>14. People who face danger or difficulty without fear are described using the adjective:</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q14" value="A"> A. ancient</label>
+                <label><input type="radio" name="q14" value="B"> B. extinct</label>
+                <label><input type="radio" name="q14" value="C"> C. kind</label>
+                <label><input type="radio" name="q14" value="D"> D. brave</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q15">
+            <h3>15. If the weather forecast predicts a 90 percent chance of _______, you should wear warm clothes.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q15" value="A"> A. rain</label>
+                <label><input type="radio" name="q15" value="B"> B. sunny</label>
+                <label><input type="radio" name="q15" value="C"> C. snow</label>
+                <label><input type="radio" name="q15" value="D"> D. summer</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q16">
+            <h3>16. The _______ is where factories and communities exist alongside forests and oceans.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q16" value="A"> A. ancestor</label>
+                <label><input type="radio" name="q16" value="B"> B. mammoth</label>
+                <label><input type="radio" name="q16" value="C"> C. environment</label>
+                <label><input type="radio" name="q16" value="D"> D. crop</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q17">
+            <h3>17. To obtain or bring together items, often food or resources, is to:</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q17" value="A"> A. destroy</label>
+                <label><input type="radio" name="q17" value="B"> B. pollute</label>
+                <label><input type="radio" name="q17" value="C"> C. gather</label>
+                <label><input type="radio" name="q17" value="D"> D. succeed</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q18">
+            <h3>18. What do you call a person from whom one is descended, often referring to previous generations?</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q18" value="A"> A. species</label>
+                <label><input type="radio" name="q18" value="B"> B. mammoth</label>
+                <label><input type="radio" name="q18" value="C"> C. machine</label>
+                <label><input type="radio" name="q18" value="D"> D. ancestor</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q19">
+            <h3>19. When you use a T-chart, the goal is to _______ two sides of a topic.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q19" value="A"> A. succeed</label>
+                <label><input type="radio" name="q19" value="B"> B. narrate</label>
+                <label><input type="radio" name="q19" value="C"> C. compare and contrast</label>
+                <label><input type="radio" name="q19" value="D"> D. hunt</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q20">
+            <h3>20. Ming forgot her _______ at the library, which she needs because it might rain later.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q20" value="A"> A. jacket</label>
+                <label><input type="radio" name="q20" value="B"> B. umbrella</label>
+                <label><input type="radio" name="q20" value="C"> C. snowboard</label>
+                <label><input type="radio" name="q20" value="D"> D. heater</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q21">
+            <h3>21. Peter said he doesn't know how to _______ very well.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q21" value="A"> A. snowboard</label>
+                <label><input type="radio" name="q21" value="B"> B. talk</label>
+                <label><input type="radio" name="q21" value="C"> C. succeed</label>
+                <label><input type="radio" name="q21" value="D"> D. ski</label>
+            </div>
+        </div>
+        
+        <div class="question-card" id="q22">
+            <h3>22. The job of a _______ is usually to produce goods or make work easier.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q22" value="A"> A. farmer</label>
+                <label><input type="radio" name="q22" value="B"> B. ancestor</label>
+                <label><input type="radio" name="q22" value="C"> C. machine</label>
+                <label><input type="radio" name="q22" value="D"> D. brave</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q23">
+            <h3>23. Which word describes plants grown in large amounts, usually for food?</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q23" value="A"> A. species</label>
+                <label><input type="radio" name="q23" value="B"> B. waste</label>
+                <label><input type="radio" name="q23" value="C"> C. crops</label>
+                <label><input type="radio" name="q23" value="D"> D. factory</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q24">
+            <h3>24. If we don't study history, we might _______ to deal with future problems.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q24" value="A"> A. protect</label>
+                <label><input type="radio" name="q24" value="B"> B. fail to succeed</label>
+                <label><input type="radio" name="q24" value="C"> C. pollute</label>
+                <label><input type="radio" name="q24" value="D"> D. gather</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q25">
+            <h3>25. The instruction "Slow down for wildlife" is an example of a:</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q25" value="A"> A. weather forecast</label>
+                <label><input type="radio" name="q25" value="B"> B. rule or sign</label>
+                <label><input type="radio" name="q25" value="C"> C. critical thinking</label>
+                <label><input type="radio" name="q25" value="D"> D. vacation plan</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q26">
+            <h3>26. The danger or possibility of loss or injury is called:</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q26" value="A"> A. environment</label>
+                <label><input type="radio" name="q26" value="B"> B. mammoth</label>
+                <label><input type="radio" name="q26" value="C"> C. risk</label>
+                <label><input type="radio" name="q26" value="D"> D. species</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q27">
+            <h3>27. If the weather is going to be cold and wet, you should wear:</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q27" value="A"> A. shorts</label>
+                <label><input type="radio" name="q27" value="B"> B. sunglasses</label>
+                <label><input type="radio" name="q27" value="C"> C. unsuitable clothing</label>
+                <label><input type="radio" name="q27" value="D"> D. sun lotion</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q28">
+            <h3>28. The action of killing animals, often for food or sport, is to:</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q28" value="A"> A. gather</label>
+                <label><input type="radio" name="q28" value="B"> B. protect</label>
+                <label><input type="radio" name="q28" value="C"> C. pollute</label>
+                <label><input type="radio" name="q28" value="D"> D. hunt</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q29">
+            <h3>29. If you are discussing rules, you must be able to _______ them clearly.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q29" value="A"> A. summarize</label>
+                <label><input type="radio" name="q29" value="B"> B. listen</label>
+                <label><input type="radio" name="q29" value="C"> C. explain</label>
+                <label><input type="radio" name="q29" value="D"> D. narrate</label>
+            </div>
+        </div>
+
+        <div class="question-card" id="q30">
+            <h3>30. The word _______ refers to a group of living organisms.</h3>
+            <div class="options-group">
+                <label><input type="radio" name="q30" value="A"> A. waste</label>
+                <label><input type="radio" name="q30" value="B"> B. species</label>
+                <label><input type="radio" name="q30" value="C"> C. machine</label>
+                <label><input type="radio" name="q30" value="D"> D. factory</label>
+            </div>
+        </div>
+
+        <h2 style="color: #673ab7; border-bottom: 2px solid #673ab7; margin-top: 30px;">Section 2: Match (2 Questions)</h2>
+        <p style="margin-bottom: 20px;">Instructions: Match the word on the left with its corresponding definition or category on the right using the dropdown menus.</p>
+
+        <div class="question-card" id="q_match1">
+            <h3>Match Question 1: Vocabulary Categories</h3>
+            <div class="match-list">
+                <div class="match-row">
+                    <span class="match-word">1. Farming</span>
+                    <select class="match-select" name="match1_1">
+                        <option value="">Select a Definition</option>
+                        <option value="A">A. Method of organizing and comparing ideas</option>
+                        <option value="B">B. Adjective meaning very, very old</option>
+                        <option value="C">C. Activity related to agriculture and growing crops</option>
+                        <option value="D">D. Description for a species that has died out completely</option>
+                        <option value="E">E. The result of making the environment dirty (Pollution)</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span class="match-word">2. Extinct</span>
+                    <select class="match-select" name="match1_2">
+                        <option value="">Select a Definition</option>
+                        <option value="A">A. Method of organizing and comparing ideas</option>
+                        <option value="B">B. Adjective meaning very, very old</option>
+                        <option value="C">C. Activity related to agriculture and growing crops</option>
+                        <option value="D">D. Description for a species that has died out completely</option>
+                        <option value="E">E. The result of making the environment dirty (Pollution)</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span class="match-word">3. T-chart</span>
+                    <select class="match-select" name="match1_3">
+                        <option value="">Select a Definition</option>
+                        <option value="A">A. Method of organizing and comparing ideas</option>
+                        <option value="B">B. Adjective meaning very, very old</option>
+                        <option value="C">C. Activity related to agriculture and growing crops</option>
+                        <option value="D">D. Description for a species that has died out completely</option>
+                        <option value="E">E. E. The result of making the environment dirty (Pollution)</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span class="match-word">4. Ancient</span>
+                    <select class="match-select" name="match1_4">
+                        <option value="">Select a Definition</option>
+                        <option value="A">A. Method of organizing and comparing ideas</option>
+                        <option value="B">B. Adjective meaning very, very old</option>
+                        <option value="C">C. Activity related to agriculture and growing crops</option>
+                        <option value="D">D. Description for a species that has died out completely</option>
+                        <option value="E">E. The result of making the environment dirty (Pollution)</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span class="match-word">5. Pollution</span>
+                    <select class="match-select" name="match1_5">
+                        <option value="">Select a Definition</option>
+                        <option value="A">A. Method of organizing and comparing ideas</option>
+                        <option value="B">B. Adjective meaning very, very old</option>
+                        <option value="C">C. Activity related to agriculture and growing crops</option>
+                        <option value="D">D. Description for a species that has died out completely</option>
+                        <option value="E">E. The result of making the environment dirty (Pollution)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card" id="q_match2">
+            <h3>Match Question 2: Action Verbs and Intents</h3>
+            <div class="match-list">
+                <div class="match-row">
+                    <span class="match-word">1. Protect</span>
+                    <select class="match-select" name="match2_1">
+                        <option value="">Select an Intention/Outcome</option>
+                        <option value="A">A. To fail to survive or disappear forever (Die out)</option>
+                        <option value="B">B. To contaminate or make something dirty (Pollute)</option>
+                        <option value="C">C. To achieve a positive goal or result (Succeed)</option>
+                        <option value="D">D. To find and collect resources or objects (Gather)</option>
+                        <option value="E">E. To keep something safe from harm or damage (Protect)</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span class="match-word">2. Succeed</span>
+                    <select class="match-select" name="match2_2">
+                        <option value="">Select an Intention/Outcome</option>
+                        <option value="A">A. To fail to survive or disappear forever (Die out)</option>
+                        <option value="B">B. To contaminate or make something dirty (Pollute)</option>
+                        <option value="C">C. To achieve a positive goal or result (Succeed)</option>
+                        <option value="D">D. To find and collect resources or objects (Gather)</option>
+                        <option value="E">E. To keep something safe from harm or damage (Protect)</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span class="match-word">3. Die out</span>
+                    <select class="match-select" name="match2_3">
+                        <option value="">Select an Intention/Outcome</option>
+                        <option value="A">A. To fail to survive or disappear forever (Die out)</option>
+                        <option value="B">B. To contaminate or make something dirty (Pollute)</option>
+                        <option value="C">C. To achieve a positive goal or result (Succeed)</option>
+                        <option value="D">D. To find and collect resources or objects (Gather)</option>
+                        <option value="E">E. To keep something safe from harm or damage (Protect)</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span class="match-word">4. Pollute</span>
+                    <select class="match-select" name="match2_4">
+                        <option value="">Select an Intention/Outcome</option>
+                        <option value="A">A. To fail to survive or disappear forever (Die out)</option>
+                        <option value="B">B. To contaminate or make something dirty (Pollute)</option>
+                        <option value="C">C. To achieve a positive goal or result (Succeed)</option>
+                        <option value="D">D. To find and collect resources or objects (Gather)</option>
+                        <option value="E">E. To keep something safe from harm or damage (Protect)</option>
+                    </select>
+                </div>
+                <div class="match-row">
+                    <span class="match-word">5. Gather</span>
+                    <select class="match-select" name="match2_5">
+                        <option value="">Select an Intention/Outcome</option>
+                        <option value="A">A. To fail to survive or disappear forever (Die out)</option>
+                        <option value="B">B. To contaminate or make something dirty (Pollute)</option>
+                        <option value="C">C. To achieve a positive goal or result (Succeed)</option>
+                        <option value="D">D. To find and collect resources or objects (Gather)</option>
+                        <option value="E">E. To keep something safe from harm or damage (Protect)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: #673ab7; border-bottom: 2px solid #673ab7; margin-top: 30px;">Section 3: Fill in the Blanks (Cloze)</h2>
+        <p style="margin-bottom: 20px;">Instructions: Read the paragraph and use the correct word from the list to fill in each blank. (Word List is provided in the answer card)</p>
+
+        <div class="question-card" id="q_cloze1">
+            <h3>Question 1: The Environment and History</h3>
+            <p><strong>Word List: ancestor, mammoth, ancient, destroy, factory, risk</strong></p>
+            <p>The study of history teaches us about our 1. <input type="text" class="input-text" name="cloze1_1" style="width: 120px;" placeholder="Blank 1"> and how they lived. In 2. <input type="text" class="input-text" name="cloze1_2" style="width: 120px;" placeholder="Blank 2"> times, they faced the 3. <input type="text" class="input-text" name="cloze1_3" style="width: 120px;" placeholder="Blank 3"> of large animals like the 4. <input type="text" class="input-text" name="cloze1_4" style="width: 120px;" placeholder="Blank 4">. Today, we face different challenges, such as the need to prevent the human 5. <input type="text" class="input-text" name="cloze1_5" style="width: 120px;" placeholder="Blank 5"> from causing pollution and 6. <input type="text" class="input-text" name="cloze1_6" style="width: 120px;" placeholder="Blank 6"> the environment.</p>
+        </div>
+
+        <div class="question-card" id="q_cloze2">
+            <h3>Question 2: Weather and Activities</h3>
+            <p><strong>Word List: swimming, umbrella, snow, summer, heater, pouring</strong></p>
+            <p>It is almost the end of the school year, which means the 1. <input type="text" class="input-text" name="cloze2_1" style="width: 120px;" placeholder="Blank 1"> vacation is approaching. I hope the weather is perfect for outdoor activities like 2. <input type="text" class="input-text" name="cloze2_2" style="width: 120px;" placeholder="Blank 2"> and sunbathing. I hate it when it's 3. <input type="text" class="input-text" name="cloze2_3" style="width: 120px;" placeholder="Blank 3"> rain and I forget my 4. <input type="text" class="input-text" name="cloze2_4" style="width: 120px;" placeholder="Blank 4">. If it's too cold inside, we might need to turn on the 5. <input type="text" class="input-text" name="cloze2_5" style="width: 120px;" placeholder="Blank 5"> (unless the weather forecast predicts 6. <input type="text" class="input-text" name="cloze2_6" style="width: 120px;" placeholder="Blank 6">!).</p>
+        </div>
+
+        <div class="question-card" id="q_cloze3">
+            <h3>Question 3: Abilities and Conservation</h3>
+            <p><strong>Word List: abilities, brave, species, environment, protect, hunt, crops</strong></p>
+            <p>Humans have the 1. <input type="text" class="input-text" name="cloze3_1" style="width: 120px;" placeholder="Blank 1"> to shape the 2. <input type="text" class="input-text" name="cloze3_2" style="width: 120px;" placeholder="Blank 2"> through activities like 3. <input type="text" class="input-text" name="cloze3_3" style="width: 120px;" placeholder="Blank 3"> for food and cultivating 4. <input type="text" class="input-text" name="cloze3_4" style="width: 120px;" placeholder="Blank 4">. We must be 5. <input type="text" class="input-text" name="cloze3_5" style="width: 120px;" placeholder="Blank 5"> enough to stand up for conservation efforts. Our goal should be to 6. <input type="text" class="input-text" name="cloze3_6" style="width: 120px;" placeholder="Blank 6"> endangered 7. <input type="text" class="input-text" name="cloze3_7" style="width: 120px;" placeholder="Blank 7"> from extinction.</p>
+        </div>
+
+        <h2 style="color: #673ab7; border-bottom: 2px solid #673ab7; margin-top: 30px;">Section 4: Fill in the Space (Contextual Completion)</h2>
+        <p style="margin-bottom: 20px;">Instructions: Complete the following sentences or short dialogues using words or phrases related to the chapter's themes.</p>
+
+        <div class="question-card" id="q_fill1">
+            <h3>1. A: I heard it's going to be <input type="text" class="input-text" name="fill1_1" style="width: 150px;" placeholder="Blank 1"> tomorrow, so let's plan for indoor activities. B: That's okay. I can play board games, but I <input type="text" class="input-text" name="fill1_2" style="width: 150px;" placeholder="Blank 2"> swim in this cold weather.</h3>
+        </div>
+
+        <div class="question-card" id="q_fill2">
+            <h3>2. Alfred Wainwright suggested that "There's no such thing as bad weather, only unsuitable <input type="text" class="input-text" name="fill2_1" style="width: 200px;" placeholder="Blank 1">."</h3>
+        </div>
+
+        <div class="question-card" id="q_fill3">
+            <h3>3. The sign says "Please shut <input type="text" class="input-text" name="fill3_1" style="width: 200px;" placeholder="Blank 1">," which is a simple rule to keep animals inside.</h3>
+        </div>
+
+        <div class="question-card" id="q_fill4">
+            <h3>4. I love to lie in the sun and get a tan during the <input type="text" class="input-text" name="fill4_1" style="width: 150px;" placeholder="Blank 1"> because I prefer warm weather to <input type="text" class="input-text" name="fill4_2" style="width: 150px;" placeholder="Blank 2"> sports.</h3>
+        </div>
+
+        <div class="question-card" id="q_fill5">
+            <h3>5. When discussing vacation plans, we need to decide if we want a <input type="text" class="input-text" name="fill5_1" style="width: 150px;" placeholder="Blank 1"> or a <input type="text" class="input-text" name="fill5_2" style="width: 150px;" placeholder="Blank 2"> day.</h3>
+        </div>
+
+        <div class="question-card" id="q_fill6">
+            <h3>6. In the T-chart strategy, you compare the Good Things versus the <input type="text" class="input-text" name="fill6_1" style="width: 150px;" placeholder="Blank 1"> Things of a topic.</h3>
+        </div>
+
+        <h2 style="color: #673ab7; border-bottom: 2px solid #673ab7; margin-top: 30px;">Section 5: Write Short Paragraphs</h2>
+        <p style="margin-bottom: 20px;">Instructions: Write a short paragraph (4-5 sentences) using all the guided words provided below.</p>
+
+        <div class="question-card" id="q_paraA">
+            <h3>Concept A: Environmental Rules and Waste</h3>
+            <p><strong>Guided Words: waste, environment, rules, protect, dropping litter, pollute</strong></p>
+            <textarea class="textarea-input" name="paraA_text" placeholder="Write your paragraph here (aim for 4-5 sentences)..."></textarea>
+        </div>
+
+        <div class="question-card" id="q_paraB">
+            <h3>Concept B: Seasons, Abilities, and Vacation Plans</h3>
+            <p><strong>Guided Words: spring, winter, abilities, vacation plans, snowboarding, warm, cold, can/can't</strong></p>
+            <textarea class="textarea-input" name="paraB_text" placeholder="Write your paragraph here (aim for 4-5 sentences)..."></textarea>
+        </div>
+        
+        <button type="button" id="finish-btn" disabled onclick="submitQuiz()">Finish Exam and Get Score</button>
+    </form>
+
+    <div id="results-container" style="display: none;">
+        <h2 style="color: #388e3c;">Your Results</h2>
+        <div id="score-display"></div>
+        <div id="feedback-message"></div>
+        <div id="correct-answers-card" class="correct-answer-card"></div>
+        <button id="whatsapp-btn">📩 Send Your Result via WhatsApp</button>
+    </div>
+
+</div>
+
+<script>
+    const totalTime = 60 * 60; // 60 minutes in seconds
+    let timeLeft = totalTime;
+    let timerInterval;
+
+    const correctAnswers = {
+        // Section 1: Multiple Choice
+        'q1': 'D', 'q2': 'C', 'q3': 'C', 'q4': 'C', 'q5': 'B',
+        'q6': 'C', 'q7': 'C', 'q8': 'C', 'q9': 'C', 'q10': 'D',
+        'q11': 'B', 'q12': 'D', 'q13': 'B', 'q14': 'D', 'q15': 'C',
+        'q16': 'C', 'q17': 'C', 'q18': 'D', 'q19': 'C', 'q20': 'B',
+        'q21': 'D', 'q22': 'C', 'q23': 'C', 'q24': 'B', 'q25': 'B',
+        'q26': 'C', 'q27': 'C', 'q28': 'D', 'q29': 'C', 'q30': 'B',
+
+        // Section 2: Match
+        'match1_1': 'C', 'match1_2': 'D', 'match1_3': 'A', 'match1_4': 'B', 'match1_5': 'E',
+        'match2_1': 'E', 'match2_2': 'C', 'match2_3': 'A', 'match2_4': 'B', 'match2_5': 'D',
+
+        // Section 3: Fill in the Blanks (Cloze) - Case-insensitive and punctuation-ignoring checks
+        // Correct answers are stored as arrays of acceptable words/phrases
+        'cloze1_1': ['ancestor', 'ancestors'], 'cloze1_2': ['ancient'], 'cloze1_3': ['risk'], 'cloze1_4': ['mammoth'], 'cloze1_5': ['factory', 'factories'], 'cloze1_6': ['destroy'],
+        'cloze2_1': ['summer'], 'cloze2_2': ['swimming'], 'cloze2_3': ['pouring'], 'cloze2_4': ['umbrella'], 'cloze2_5': ['heater'], 'cloze2_6': ['snow'],
+        'cloze3_1': ['abilities'], 'cloze3_2': ['environment'], 'cloze3_3': ['hunt', 'hunting'], 'cloze3_4': ['crops'], 'cloze3_5': ['brave'], 'cloze3_6': ['protect'], 'cloze3_7': ['species'],
+        
+        // Section 4: Contextual Completion
+        'fill1_1': ['cold and wet', 'cold wet'], 'fill1_2': ['can\'t', 'cant', 'cannot'],
+        'fill2_1': ['clothing'],
+        'fill3_1': ['the gate', 'gate', 'the gates', 'gates'],
+        'fill4_1': ['summer'], 'fill4_2': ['cold weather', 'cold-weather', 'coldweather'],
+        'fill5_1': ['sunny'], 'fill5_2': ['rainy'], // Accepts permutations: ['sunny','rainy'] or ['rainy','sunny']
+        'fill6_1': ['bad']
+    };
+
+    const paragraphKeywords = {
+        'paraA_text': ['waste', 'environment', 'rules', 'protect', 'dropping litter', 'pollute'],
+        'paraB_text': ['spring', 'winter', 'abilities', 'vacation plans', 'snowboarding', 'warm', 'cold', 'can', 'can\'t'] // 'can/can't' is split for presence check
+    };
+    
+    // Sample correct answers for display
+    const sampleParagraphs = {
+        'paraA_text': "Following **rules** helps to **protect** our **environment**. We must reduce **waste** and stop **dropping litter**, which can **pollute** our natural resources.",
+        'paraB_text': "**Vacation plans** change depending on the season. During **winter**, I **can** use my **abilities** for **snowboarding**. In **spring**, the weather is **warm**, but I **can't** do any **cold** sports."
+    };
+
+    const pointsPerQuestion = 1;
+    const totalQuestions = 30 + 5 + 5 + 6 + 7 + 2 + 1 + 1 + 2 + 2 + 1 + 2; // MCQs + Match1 + Match2 + Cloze1 + Cloze2 + Cloze3 + Fill1_2 + Fill2 + Fill3 + Fill4 + Fill5 + Fill6 + ParaA + ParaB
+    const totalPoints = totalQuestions * pointsPerQuestion;
+
+
+    // --- Timer Functions ---
+    function checkName() {
+        const nameInput = document.getElementById('name-input');
+        const finishBtn = document.getElementById('finish-btn');
+        if (nameInput.value.trim().length > 2 && !timerInterval) {
+            startTimer();
+            finishBtn.disabled = false;
+        } else if (nameInput.value.trim().length <= 2) {
+            finishBtn.disabled = true;
+        }
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function updateTimer() {
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            document.getElementById('timer-box').textContent = "Time's Up! Submitting Quiz...";
+            submitQuiz(true); // Auto-submit on time-out
+            return;
+        }
+        
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        document.getElementById('timer-box').textContent = `Time Remaining: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    // --- Scoring and Submission Functions ---
+
+    function normalizeText(text) {
+        // Remove punctuation and convert to lower case
+        return text.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").toLowerCase().trim();
+    }
+
+    function checkAnswer(questionKey, userAnswer, questionElement) {
+        const correctVal = correctAnswers[questionKey];
+        let isCorrect = false;
+        let correctAnswerDisplay = '';
+
+        if (Array.isArray(correctVal)) {
+            // For fill-in-the-blank questions
+            const normalizedUser = normalizeText(userAnswer);
+            isCorrect = correctVal.some(val => normalizeText(val) === normalizedUser);
+            correctAnswerDisplay = correctVal.join(' / ');
+        } else if (questionKey.startsWith('q')) {
+            // For MCQs
+            isCorrect = (userAnswer === correctVal);
+            correctAnswerDisplay = correctVal;
+            if (!isCorrect) {
+                // Highlight the wrong choice red and the correct choice green
+                const options = questionElement.querySelectorAll('input[type="radio"]');
+                options.forEach(option => {
+                    if (option.value === userAnswer) {
+                        option.parentNode.classList.add('wrong-text');
+                    }
+                    if (option.value === correctVal) {
+                        option.parentNode.classList.add('correct-text');
+                    }
+                });
+            } else {
+                 // Highlight the correct choice green
+                 questionElement.querySelector(`input[value="${userAnswer}"]`).parentNode.classList.add('correct-text');
+            }
+        } else if (questionKey.startsWith('match')) {
+            // For matching questions
+            isCorrect = (userAnswer === correctVal);
+            correctAnswerDisplay = correctVal;
+            if (isCorrect) {
+                questionElement.querySelector(`select[name="${questionKey}"]`).classList.add('correct-text');
+            } else {
+                questionElement.querySelector(`select[name="${questionKey}"]`).classList.add('wrong-text');
+            }
+        }
+        
+        // For input fields (cloze and fill-in-space)
+        if (questionKey.startsWith('cloze') || questionKey.startsWith('fill')) {
+            const inputField = questionElement.querySelector(`input[name="${questionKey}"]`);
+            if (isCorrect) {
+                inputField.classList.add('correct-text');
+                inputField.style.borderColor = '#4CAF50';
+            } else {
+                inputField.classList.add('wrong-text');
+                inputField.style.borderColor = '#F44336';
+            }
+        }
+
+        return { isCorrect, correctAnswerDisplay };
+    }
+
+    function checkParagraph(questionKey, userAnswer, questionElement) {
+        const requiredWords = paragraphKeywords[questionKey];
+        const normalizedUser = userAnswer.toLowerCase();
+        let missingWords = [];
+        let score = 0;
+
+        // Check if all guided words are present
+        requiredWords.forEach(word => {
+            if (!normalizedUser.includes(word.toLowerCase())) {
+                missingWords.push(word);
+            }
+        });
+
+        const isCorrect = missingWords.length === 0;
+        if (isCorrect) {
+            score = pointsPerQuestion;
+            questionElement.classList.add('correct-answer-highlight');
+        } else {
+            questionElement.classList.add('wrong-answer-highlight');
+            // Provide feedback within the text area itself for missing words
+            const textarea = questionElement.querySelector('textarea');
+            textarea.style.borderColor = '#F44336';
+            textarea.value += `\n\n--- FEEDBACK: Missing required words: ${missingWords.join(', ')} ---`;
+        }
+        
+        return { score, isCorrect, missingWords };
+    }
+
+    function submitQuiz(timedOut = false) {
+        clearInterval(timerInterval);
+        document.getElementById('finish-btn').disabled = true;
+        
+        let score = 0;
+        let wrongAnswersReport = [];
+        const form = document.getElementById('quiz-form');
+        const data = new FormData(form);
+
+        // --- SCORING LOOP ---
+        for (const [key, correctVal] of Object.entries(correctAnswers)) {
+            const userAnswer = data.get(key);
+            
+            if (userAnswer === null || userAnswer.trim() === '') {
+                // If answer is empty
+                wrongAnswersReport.push({ question: key, user: 'No Answer', correct: Array.isArray(correctVal) ? correctVal.join(' / ') : correctVal });
+                continue;
+            }
+
+            // Find the question card for highlighting
+            let questionElement;
+            if (key.startsWith('q')) {
+                questionElement = document.getElementById(key); // MCQs
+            } else if (key.startsWith('match')) {
+                const matchIndex = key.split('_')[0];
+                questionElement = document.getElementById(`q_${matchIndex}`); // Match sections
+            } else if (key.startsWith('cloze')) {
+                const clozeIndex = key.split('_')[0];
+                questionElement = document.getElementById(`q_${clozeIndex}`); // Cloze sections
+            } else if (key.startsWith('fill')) {
+                const fillIndex = key.match(/\d/)[0];
+                questionElement = document.getElementById(`q_fill${fillIndex}`); // Fill sections
+            }
+
+            const { isCorrect, correctAnswerDisplay } = checkAnswer(key, userAnswer, questionElement);
+
+            if (isCorrect) {
+                score += pointsPerQuestion;
+            } else {
+                wrongAnswersReport.push({ question: key, user: userAnswer, correct: correctAnswerDisplay });
+            }
+
+            if (!isCorrect && questionElement && !questionElement.classList.contains('wrong-answer-highlight') && !key.startsWith('q')) {
+                questionElement.classList.add('wrong-answer-highlight');
+            } else if (isCorrect && questionElement && !questionElement.classList.contains('correct-answer-highlight') && !key.startsWith('q')) {
+                questionElement.classList.add('correct-answer-highlight');
+            }
+        }
+        
+        // --- PARAGRAPH SCORING ---
+        let paraCorrectAnswersHtml = '<h4>Paragraph Section Correct Answers / Feedback:</h4>';
+        const paraKeys = ['paraA_text', 'paraB_text'];
+        paraKeys.forEach(key => {
+            const userAnswer = data.get(key) || '';
+            const questionElement = document.getElementById(`q_${key.replace('_text', '')}`);
+            const { score: paraScore, isCorrect, missingWords } = checkParagraph(key, userAnswer, questionElement);
+            
+            score += paraScore;
+
+            if (!isCorrect) {
+                const qTitle = questionElement.querySelector('h3').textContent;
+                wrongAnswersReport.push({ question: qTitle, user: userAnswer.substring(0, 50) + '...', correct: `Missing Words: ${missingWords.join(', ')}` });
+            }
+
+            paraCorrectAnswersHtml += `<p><strong>${questionElement.querySelector('h3').textContent} (${isCorrect ? 'CORRECT' : 'INCORRECT'}):</strong></p>`;
+            paraCorrectAnswersHtml += `<p><strong>Required Words:</strong> ${paragraphKeywords[key].join(', ')}</p>`;
+            paraCorrectAnswersHtml += `<p><strong>Sample Answer:</strong> ${sampleParagraphs[key]}</p><hr>`;
+        });
+
+        // --- RESULTS DISPLAY ---
+        const percentage = (score / totalPoints) * 100;
+        let feedback = '';
+
+        if (percentage === 100) {
+            feedback = '🌟 Excellent!';
+        } else if (percentage >= 75) {
+            feedback = '👍 Good job!';
+        } else {
+            feedback = '💪 Keep practicing!';
+        }
+
+        document.getElementById('score-display').textContent = `Score: ${score} / ${totalPoints}`;
+        document.getElementById('feedback-message').textContent = feedback;
+        document.getElementById('results-container').style.display = 'block';
+        document.getElementById('whatsapp-btn').style.display = 'inline-block';
+
+        // --- CORRECT ANSWERS CARD ---
+        let correctHtml = '<h4>Detailed Report of Incorrect Answers:</h4>';
+        if (wrongAnswersReport.length === 0) {
+            correctHtml += '<p style="color: #4CAF50;">All answers were correct! Congratulations!</p>';
+        } else {
+            wrongAnswersReport.forEach(item => {
+                correctHtml += `<p class="wrong-text"><strong>Q: ${item.question.replace('q', 'MCQ ')}</strong></p>`;
+                correctHtml += `<p>Your Answer: ${item.user}</p>`;
+                correctHtml += `<p style="color: #4CAF50;">Correct Answer: ${item.correct}</p><hr style="border-top: 1px dotted #ccc;">`;
+            });
+        }
+        
+        // Add paragraph sample answers to the report
+        correctHtml += paraCorrectAnswersHtml;
+
+
+        document.getElementById('correct-answers-card').innerHTML = correctHtml;
+
+        // Scroll to results
+        document.getElementById('results-container').scrollIntoView({ behavior: 'smooth' });
+
+        // Set up WhatsApp button
+        setupWhatsAppButton(score, totalPoints, wrongAnswersReport);
+    }
+    
+    // --- WHATSAPP FUNCTION ---
+    function setupWhatsAppButton(score, totalPoints, report) {
+        const studentName = document.getElementById('name-input').value.trim() || 'Student';
+        const scoreText = `${score}/${totalPoints}`;
+        
+        let reportText = report.map(item => 
+            `\n- Q: ${item.question.replace('q', 'MCQ ').replace('match', 'Match ').replace('cloze', 'Cloze ').replace('fill', 'Fill ')}\n  *Your: ${item.user}\n  *Correct: ${item.correct}`
+        ).join('');
+
+        // Truncate report for message length
+        if (reportText.length > 1000) {
+            reportText = reportText.substring(0, 1000) + '\n... (Report truncated due to message length limit)';
+        }
+
+        const message = encodeURIComponent(
+            `Hello, I’m ${studentName}. My score is ${scoreText}.` + 
+            (report.length > 0 ? `\n\nDetailed Report of Wrong Answers:${reportText}` : `\n\nI got a perfect score!`)
+        );
+        
+        const phoneNumber = '+201500073600';
+        const whatsappLink = `https://wa.me/${phoneNumber}?text=${message}`;
+
+        document.getElementById('whatsapp-btn').onclick = () => {
+            window.open(whatsappLink, '_blank');
+        };
+    }
+
+    // Initialize timer check
+    checkName();
+</script>
+
+</body>
+</html>
